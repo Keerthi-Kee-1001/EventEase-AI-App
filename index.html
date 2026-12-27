@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+<link rel="manifest" href="./manifest.json">
+
+<meta name="theme-color" content="#172554">
+
+<link rel="icon"
+href="./icons/icon-192.png"
+type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventEase AI | Smart Event Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f6fc;
+    color: #222;
+}
+
+header {
+    background: linear-gradient(135deg,#3023ae,#8e44ad);
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+nav {
+    background: #211b52;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+}
+
+nav a:hover {
+    background: #8e44ad;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px;
+}
+
+.welcome {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.welcome h2 {
+    color: #5426a8;
+    margin-bottom: 10px;
+}
+
+.section-title {
+    margin: 25px 0 15px;
+    color: #3023ae;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #5426a8;
+}
+
+.card p {
+    color: #666;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+button {
+    background: #6536c5;
+    color: white;
+    border: none;
+    padding: 11px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: #392080;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #ddd;
+}
+
+.result {
+    background: #f0eaff;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #eee8ff;
+}
+
+.task {
+    padding: 12px;
+    background: #f4f0ff;
+    margin: 8px 0;
+    border-radius: 6px;
+}
+
+.task input {
+    width: auto;
+    margin-right: 8px;
+}
+
+footer {
+    background: #211b52;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 35px;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    .container {
+        padding: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>✨ EventEase AI</h1>
+    <p>Smart AI Powered Event Management & Automation</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#planning">AI Planning</a>
+    <a href="#budget">Budget</a>
+    <a href="#guests">Guests</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#tasks">Tasks</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#chatbot">AI Chatbot</a>
+</nav>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home" class="welcome">
+    <h2>Welcome to EventEase AI 👋</h2>
+    <p>
+        Manage your college events, weddings, conferences,
+        workshops and celebrations with intelligent AI assistance.
+    </p>
+</section>
+
+<!-- DASHBOARD -->
+<h2 class="section-title">Event Management Dashboard</h2>
+
+<div class="cards">
+
+<div class="card">
+    <div class="icon">📅</div>
+    <h3>Smart Scheduling</h3>
+    <p>Organize event dates and schedules.</p>
+    <button onclick="showSection('schedule')">Manage Schedule</button>
+</div>
+
+<div class="card">
+    <div class="icon">💰</div>
+    <h3>Budget Planner</h3>
+    <p>Calculate and monitor event expenses.</p>
+    <button onclick="showSection('budget')">Manage Budget</button>
+</div>
+
+<div class="card">
+    <div class="icon">👥</div>
+    <h3>Guest Management</h3>
+    <p>Manage guest registration and information.</p>
+    <button onclick="showSection('guests')">Manage Guests</button>
+</div>
+
+<div class="card">
+    <div class="icon">📋</div>
+    <h3>Task Automation</h3>
+    <p>Organize event tasks and checklists.</p>
+    <button onclick="showSection('tasks')">View Tasks</button>
+</div>
+
+<div class="card">
+    <div class="icon">🏛️</div>
+    <h3>Venue Management</h3>
+    <p>Record and compare venue options.</p>
+    <button onclick="showSection('venue')">Manage Venues</button>
+</div>
+
+<div class="card">
+    <div class="icon">💌</div>
+    <h3>Invitation Generator</h3>
+    <p>Create event invitation messages.</p>
+    <button onclick="showSection('invitation')">Create Invitation</button>
+</div>
+
+<div class="card">
+    <div class="icon">🔔</div>
+    <h3>Notifications</h3>
+    <p>View your event reminders.</p>
+    <button onclick="showSection('notifications')">View Notifications</button>
+</div>
+
+<div class="card">
+    <div class="icon">📊</div>
+    <h3>Event Analytics</h3>
+    <p>Monitor event progress and statistics.</p>
+    <button onclick="showSection('analytics')">View Analytics</button>
+</div>
+
+</div>
+
+<!-- AI PLANNING -->
+<section id="planning" class="panel">
+<h2>🤖 AI Event Planning Assistant</h2>
+<p>Enter your event requirements to generate a suggested event plan.</p>
+
+<label>Event Name</label>
+<input id="eventName" placeholder="Example: College Symposium">
+
+<label>Event Type</label>
+<select id="eventType">
+<option>College Event</option>
+<option>Wedding</option>
+<option>Birthday Party</option>
+<option>Conference</option>
+<option>Workshop</option>
+<option>Cultural Event</option>
+</select>
+
+<label>Number of Participants</label>
+<input type="number" id="participants" placeholder="200">
+
+<label>Budget (₹)</label>
+<input type="number" id="eventBudget" placeholder="50000">
+
+<label>Event Date</label>
+<input type="date" id="eventDate">
+
+<button onclick="generatePlan()">Generate AI Event Plan</button>
+
+<div id="planResult" class="result">
+Your event plan will appear here.
+</div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget" class="panel">
+<h2>💰 Event Budget Planner</h2>
+
+<label>Expense Name</label>
+<input id="expenseName" placeholder="Food / Decoration / Venue">
+
+<label>Expense Amount (₹)</label>
+<input type="number" id="expenseAmount" placeholder="5000">
+
+<button onclick="addExpense()">Add Expense</button>
+
+<table>
+<thead>
+<tr>
+<th>Expense</th>
+<th>Amount</th>
+</tr>
+</thead>
+<tbody id="expenseList"></tbody>
+</table>
+
+<h3 id="totalBudget">Total Expenses: ₹0</h3>
+</section>
+
+<!-- GUESTS -->
+<section id="guests" class="panel">
+<h2>👥 Guest Management</h2>
+
+<input id="guestName" placeholder="Guest Name">
+<input id="guestEmail" type="email" placeholder="Email Address">
+
+<button onclick="addGuest()">Add Guest</button>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody id="guestList"></tbody>
+</table>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule" class="panel">
+<h2>📅 Event Schedule Management</h2>
+
+<input id="scheduleTime" type="time">
+<input id="scheduleActivity" placeholder="Activity Name">
+
+<button onclick="addSchedule()">Add Schedule</button>
+
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody id="scheduleList"></tbody>
+</table>
+</section>
+
+<!-- TASKS -->
+<section id="tasks" class="panel">
+<h2>📋 Event Task Management</h2>
+
+<input id="taskInput" placeholder="Enter event task">
+
+<button onclick="addTask()">Add Task</button>
+
+<div id="taskList"></div>
+</section>
+
+<!-- VENUE -->
+<section id="venue" class="panel">
+<h2>🏛️ Venue Management</h2>
+
+<input id="venueName" placeholder="Venue Name">
+<input id="venueLocation" placeholder="Venue Location">
+<input id="venueCost" type="number" placeholder="Venue Cost">
+
+<button onclick="addVenue()">Add Venue</button>
+
+<table>
+<thead>
+<tr>
+<th>Venue</th>
+<th>Location</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody id="venueList"></tbody>
+</table>
+</section>
+
+<!-- INVITATION -->
+<section id="invitation" class="panel">
+<h2>💌 Invitation Generator</h2>
+
+<input id="inviteEvent" placeholder="Event Name">
+<input id="inviteDate" type="date">
+<input id="inviteVenue" placeholder="Venue">
+
+<button onclick="generateInvitation()">Generate Invitation</button>
+
+<div id="inviteResult" class="result"></div>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="panel">
+<h2>🔔 Notifications & Reminders</h2>
+<div id="notificationList">
+<p>No new notifications.</p>
+</div>
+<button onclick="addNotification()">Add Reminder</button>
+</section>
+
+<!-- ANALYTICS -->
+<section id="analytics" class="panel">
+<h2>📊 Event Analytics</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Total Guests</h3>
+<h2 id="guestCount">0</h2>
+</div>
+
+<div class="card">
+<h3>Total Expenses</h3>
+<h2 id="expenseCount">₹0</h2>
+</div>
+
+<div class="card">
+<h3>Total Tasks</h3>
+<h2 id="taskCount">0</h2>
+</div>
+</div>
+</section>
+
+<!-- AI CHATBOT -->
+<section id="chatbot" class="panel">
+<h2>🤖 EventEase AI Chatbot</h2>
+<p>Ask questions about event management.</p>
+
+<div id="chatMessages" class="result">
+AI: Hello! Welcome to EventEase AI. How can I help you?
+</div>
+
+<input id="chatInput" placeholder="Ask something about event planning...">
+
+<button onclick="chat()">Send Message</button>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 EventEase AI | Smart Event Management System</p>
+<p>Developed as an AI & Data Science Project</p>
+</footer>
+
+<script>
+
+// NAVIGATION
+function showSection(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// AI EVENT PLAN (RULE-BASED DEMO)
+function generatePlan() {
+    let name = document.getElementById("eventName").value;
+    let type = document.getElementById("eventType").value;
+    let people = Number(document.getElementById("participants").value);
+    let budget = Number(document.getElementById("eventBudget").value);
+    let date = document.getElementById("eventDate").value;
+
+    if (!name || !people || !budget || !date) {
+        alert("Please fill all event details.");
+        return;
+    }
+
+    if (people <= 0 || budget <= 0) {
+        alert("Participants and budget must be positive.");
+        return;
+    }
+
+    let result =
+    "✨ EVENT PLAN\n\n" +
+    "Event: " + name + "\n" +
+    "Type: " + type + "\n" +
+    "Participants: " + people + "\n" +
+    "Budget: ₹" + budget + "\n" +
+    "Date: " + date + "\n\n" +
+    "SUGGESTED PLAN:\n" +
+    "1. Confirm event venue.\n" +
+    "2. Prepare guest registration.\n" +
+    "3. Arrange food and refreshments.\n" +
+    "4. Plan decorations and equipment.\n" +
+    "5. Prepare event schedule.\n" +
+    "6. Assign volunteers.\n" +
+    "7. Review the budget.\n" +
+    "8. Send invitations.\n\n" +
+    "Estimated budget per participant: ₹" +
+    (budget / people).toFixed(2);
+
+    document.getElementById("planResult").innerText = result;
+}
+
+// BUDGET
+let expenses = [];
+
+function addExpense() {
+    let name = document.getElementById("expenseName").value;
+    let amount = Number(document.getElementById("expenseAmount").value);
+
+    if (!name || amount <= 0) {
+        alert("Enter valid expense details.");
+        return;
+    }
+
+    expenses.push({name, amount});
+    document.getElementById("expenseName").value = "";
+    document.getElementById("expenseAmount").value = "";
+
+    renderExpenses();
+}
+
+function renderExpenses() {
+    let list = document.getElementById("expenseList");
+    list.innerHTML = "";
+
+    let total = 0;
+
+    expenses.forEach(e => {
+        total += e.amount;
+        list.innerHTML +=
+        `<tr><td>${escapeHTML(e.name)}</td><td>₹${e.amount.toFixed(2)}</td></tr>`;
+    });
+
+    document.getElementById("totalBudget").innerText =
+    "Total Expenses: ₹" + total.toFixed(2);
+
+    document.getElementById("expenseCount").innerText =
+    "₹" + total.toFixed(2);
+}
+
+// GUESTS
+let guests = [];
+
+function addGuest() {
+    let name = document.getElementById("guestName").value.trim();
+    let email = document.getElementById("guestEmail").value.trim();
+
+    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert("Enter a valid name and email.");
+        return;
+    }
+
+    guests.push({name, email});
+
+    document.getElementById("guestName").value = "";
+    document.getElementById("guestEmail").value = "";
+
+    renderGuests();
+}
+
+function renderGuests() {
+    let list = document.getElementById("guestList");
+    list.innerHTML = "";
+
+    guests.forEach(g => {
+        list.innerHTML +=
+        `<tr><td>${escapeHTML(g.name)}</td><td>${escapeHTML(g.email)}</td></tr>`;
+    });
+
+    document.getElementById("guestCount").innerText = guests.length;
+}
+
+// SCHEDULE
+function addSchedule() {
+    let time = document.getElementById("scheduleTime").value;
+    let activity = document.getElementById("scheduleActivity").value.trim();
+
+    if (!time || !activity) {
+        alert("Enter time and activity.");
+        return;
+    }
+
+    let row = document.createElement("tr");
+    let timeCell = document.createElement("td");
+    let activityCell = document.createElement("td");
+
+    timeCell.textContent = time;
+    activityCell.textContent = activity;
+
+    row.append(timeCell, activityCell);
+    document.getElementById("scheduleList").appendChild(row);
+
+    document.getElementById("scheduleActivity").value = "";
+}
+
+// TASKS
+let tasks = [];
+
+function addTask() {
+    let task = document.getElementById("taskInput").value.trim();
+
+    if (!task) {
+        alert("Enter a task.");
+        return;
+    }
+
+    tasks.push({task, done:false});
+    document.getElementById("taskInput").value = "";
+
+    renderTasks();
+}
+
+function renderTasks() {
+    let list = document.getElementById("taskList");
+    list.innerHTML = "";
+
+    tasks.forEach((t, index) => {
+        let div = document.createElement("div");
+        div.className = "task";
+
+        let checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = t.done;
+        checkbox.addEventListener("change", () => {
+            tasks[index].done = checkbox.checked;
+            renderTasks();
+        });
+
+        let label = document.createElement("span");
+        label.textContent = t.task;
+        if (t.done) label.style.textDecoration = "line-through";
+
+        div.append(checkbox, label);
+        list.appendChild(div);
+    });
+
+    document.getElementById("taskCount").innerText = tasks.length;
+}
+
+// VENUE
+function addVenue() {
+    let name = document.getElementById("venueName").value.trim();
+    let location = document.getElementById("venueLocation").value.trim();
+    let cost = Number(document.getElementById("venueCost").value);
+
+    if (!name || !location || cost <= 0) {
+        alert("Enter valid venue details.");
+        return;
+    }
+
+    let row = document.createElement("tr");
+
+    [name, location, "₹" + cost.toFixed(2)].forEach(value => {
+        let cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
+    });
+
+    document.getElementById("venueList").appendChild(row);
+
+    document.getElementById("venueName").value = "";
+    document.getElementById("venueLocation").value = "";
+    document.getElementById("venueCost").value = "";
+}
+
+// INVITATION
+function generateInvitation() {
+    let name = document.getElementById("inviteEvent").value;
+    let date = document.getElementById("inviteDate").value;
+    let venue = document.getElementById("inviteVenue").value;
+
+    if (!name || !date || !venue) {
+        alert("Enter all invitation details.");
+        return;
+    }
+
+    document.getElementById("inviteResult").innerText =
+    "🎉 YOU ARE INVITED! 🎉\n\n" +
+    "We warmly invite you to " + name + ".\n\n" +
+    "Date: " + date + "\n" +
+    "Venue: " + venue + "\n\n" +
+    "Your presence will make this event special!\n\n" +
+    "Regards,\nEventEase AI Team";
+}
+
+// NOTIFICATIONS
+function addNotification() {
+    let notification = prompt("Enter your reminder:");
+
+    if (notification && notification.trim()) {
+        let p = document.createElement("p");
+        p.className = "task";
+        p.textContent = "🔔 " + notification.trim();
+
+        let list = document.getElementById("notificationList");
+
+        if (list.innerText.includes("No new notifications.")) {
+            list.innerHTML = "";
+        }
+
+        list.appendChild(p);
+    }
+}
+
+// CHATBOT (RULE-BASED DEMO)
+function chat() {
+    let input = document.getElementById("chatInput");
+    let message = input.value.trim();
+
+    if (!message) return;
+
+    let box = document.getElementById("chatMessages");
+
+    let reply = "I can help with event planning, budget, guests, venue and scheduling. Please tell me more!";
+
+    let text = message.toLowerCase();
+
+    if (text.includes("budget")) {
+        reply = "Start by allocating funds for venue, food, decoration, equipment and emergency expenses.";
+    } else if (text.includes("guest")) {
+        reply = "Use the Guest Management section to add guest names and email addresses.";
+    } else if (text.includes("venue")) {
+        reply = "Compare venues based on capacity, location, accessibility and cost.";
+    } else if (text.includes("schedule") || text.includes("time")) {
+        reply = "Create a timetable with registration, inauguration, activities, breaks and closing.";
+    } else if (text.includes("food")) {
+        reply = "Estimate food quantities based on confirmed participants and dietary requirements.";
+    } else if (text.includes("hello") || text.includes("hi")) {
+        reply = "Hello! Welcome to EventEase AI. What event are you planning?";
+    }
+
+    let userLine = document.createElement("p");
+    userLine.textContent = "You: " + message;
+
+    let aiLine = document.createElement("p");
+    aiLine.textContent = "AI: " + reply;
+
+    box.append(userLine, aiLine);
+    input.value = "";
+    box.scrollTop = box.scrollHeight;
+}
+
+// SAFE TEXT HANDLING
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker.register(
+            "./service-worker.js"
+        ).then(function () {
+            console.log("EventEase AI is ready!");
+        }).catch(function (error) {
+            console.error("Service Worker Error:", error);
+        });
+    });
+}
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then((registration) => {
+        console.log("EventEase AI Service Worker Registered!");
+      })
+      .catch((error) => {
+        console.error("Service Worker Registration Failed:", error);
+      });
+  });
+}
+</script>
+
+</body>
+</html>
